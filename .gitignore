@@ -46,6 +46,13 @@ dev.log
 test
 prompt
 
+Dockerfile
+
+# Documentation folder
+.docs/
+
+# Claude configuration files
+.claude/
 server.log
 # Skills directory
 /skills/
