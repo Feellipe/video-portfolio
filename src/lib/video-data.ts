@@ -167,6 +167,15 @@ export const youtubeShorts: Video[] = [
     thumbnail: `https://img.youtube.com/vi/B70vv3MNm4U/maxresdefault.jpg`,
     description: 'YouTube Short',
   },
+  {
+    id: 'yt-short-11',
+    title: 'YouTube Short 11',
+    type: 'youtube-short',
+    embedUrl: 'https://www.youtube.com/embed/zpiqditnLXQ',
+    originalUrl: 'https://youtube.com/shorts/zpiqditnLXQ',
+    thumbnail: `https://img.youtube.com/vi/zpiqditnLXQ/maxresdefault.jpg`,
+    description: 'YouTube Short',
+  },
 ];
 
 // YouTube Long Form

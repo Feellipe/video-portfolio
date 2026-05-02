@@ -81,10 +81,10 @@ export function Footer({ className = '' }: FooterProps) {
               </a>
             </div>
             <a
-              href="mailto:contact@editpro.com"
+              href="mailto:fel.cavalcanti.a@gmail.com"
               className="text-gray-400 hover:text-white transition-colors text-sm"
             >
-              contact@editpro.com
+              fel.cavalcanti.a@gmail.com
             </a>
           </div>
         </div>

@@ -3,9 +3,13 @@
 import { motion } from 'framer-motion';
 import { Play, Info } from 'lucide-react';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onPlayClick?: () => void;
+}
+
+export function HeroSection({ onPlayClick }: HeroSectionProps) {
   // Imagem de fundo customizada para o hero
-  const heroBackground = '/imgs/BG01.jpg';
+  const heroBackground = '/imgs/BG02.jpg';
 
   return (
     <section className="relative min-h-[85vh] sm:min-h-[90vh] w-full overflow-hidden">
@@ -66,13 +70,13 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
           >
-            <a
-              href="#portfolio"
+            <button
+              onClick={onPlayClick}
               className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded bg-white text-black font-semibold hover:bg-white/80 transition-all"
             >
               <Play className="w-5 h-5 fill-black" />
               Play
-            </a>
+            </button>
             <a
               href="#portfolio"
               className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded bg-gray-500/70 text-white font-semibold hover:bg-gray-500/50 transition-all"

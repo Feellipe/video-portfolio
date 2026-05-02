@@ -29,7 +29,12 @@ export default function Home() {
       <Header />
 
       {/* Hero Section - Netflix Style */}
-      <HeroSection />
+      <HeroSection
+        onPlayClick={() => {
+          const featuredVideo = allVideos.instagramReels.find(v => v.id === 'ig-2');
+          if (featuredVideo) handleVideoClick(featuredVideo);
+        }}
+      />
 
       {/* Portfolio Section - Netflix Categories Style */}
       <section id="portfolio" className="relative z-10 -mt-20 pb-8">
@@ -67,7 +72,7 @@ export default function Home() {
             Let&apos;s bring your vision to life with professional video editing.
           </p>
           <a
-            href="mailto:contact@editpro.com"
+            href="mailto:fel.cavalcanti.a@gmail.com"
             className="inline-flex items-center gap-2 px-6 py-3 rounded bg-gradient-to-r from-[#E91E8C] to-[#00D4FF] text-white font-semibold hover:opacity-90 transition-all"
           >
             Get in Touch

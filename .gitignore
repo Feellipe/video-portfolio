@@ -45,7 +45,7 @@ local-*
 dev.log
 test
 prompt
-
+claude.md
 Dockerfile
 
 # Documentation folder

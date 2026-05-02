@@ -1,114 +1,14 @@
 'use client';
 
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer } from 'recharts';
 import { ChevronDown, ChevronUp, Play } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { skills, type Skill } from '@/lib/skills-data';
 
-// Custom dot component with hover effect
-interface CustomDotProps {
-  cx?: number;
-  cy?: number;
-  payload?: { id: string; skill: string; level: number };
-  onClick?: (id: string) => void;
-}
-
-const CustomDot = ({ cx, cy, payload, onClick }: CustomDotProps) => {
-  const [isHovered, setIsHovered] = useState(false);
-
-  if (!cx || !cy || !payload) return null;
-
-  return (
-    <circle
-      cx={cx}
-      cy={cy}
-      r={isHovered ? 12 : 8}
-      fill={isHovered ? '#ffffff' : '#E91E8C'}
-      stroke={isHovered ? '#E91E8C' : '#00D4FF'}
-      strokeWidth={isHovered ? 3 : 2}
-      style={{ 
-        filter: isHovered ? 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.8))' : 'none',
-        transition: 'all 0.2s ease',
-        cursor: 'pointer'
-      }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onClick={() => onClick?.(payload.id)}
-    />
-  );
-};
-
-// Custom tick component with proper positioning and hover effect
-interface CustomTickProps {
-  x?: number;
-  y?: number;
-  payload?: { value: string; index: number; coordinate: number };
-  skillData: { id: string; skill: string; level: number }[];
-  onLabelClick: (id: string) => void;
-  cx?: number;
-  cy?: number;
-  outerRadius?: number;
-}
-
-const CustomTick = ({ x, y, payload, skillData, onLabelClick, cx = 0, cy = 0 }: CustomTickProps) => {
-  const [isHovered, setIsHovered] = useState(false);
-  
-  if (!x || !y || !payload) return null;
-  
-  const skillId = skillData[payload.index]?.id;
-  
-  // Calculate angle to determine text anchor
-  const angle = payload.coordinate || 0;
-  const isLeft = angle > 90 && angle < 270;
-  
-  // Offset labels outward from the chart edge
-  const labelOffset = 20;
-  let offsetX = x;
-  let offsetY = y;
-  
-  // Push labels outward based on their position
-  const radians = (angle - 90) * (Math.PI / 180);
-  offsetX = x + Math.cos(radians) * labelOffset;
-  offsetY = y + Math.sin(radians) * labelOffset;
-  
-  return (
-    <g 
-      style={{ cursor: 'pointer' }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onClick={() => skillId && onLabelClick(skillId)}
-    >
-      <text
-        x={offsetX}
-        y={offsetY}
-        textAnchor={isLeft ? 'end' : 'start'}
-        dominantBaseline="middle"
-        fill={isHovered ? '#ffffff' : '#9ca3af'}
-        fontSize={isHovered ? 13 : 11}
-        fontWeight={isHovered ? 600 : 500}
-        style={{ 
-          transition: 'all 0.2s ease',
-          filter: isHovered ? 'drop-shadow(0 0 4px rgba(255, 255, 255, 0.5))' : 'none'
-        }}
-      >
-        {payload.value}
-      </text>
-    </g>
-  );
-};
-
 export function SkillsSection() {
   const [openSkills, setOpenSkills] = useState<string[]>([]);
   const skillRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
-
-  const radarData = skills.map((skill) => ({
-    skill: skill.name,
-    level: skill.level,
-    fullMark: 100,
-    id: skill.id,
-  }));
 
   const toggleSkill = (skillId: string) => {
     setOpenSkills((prev) =>
@@ -117,24 +17,6 @@ export function SkillsSection() {
         : [...prev, skillId]
     );
   };
-
-  const scrollToSkill = useCallback((skillId: string) => {
-    // Open the skill if closed
-    setOpenSkills((prev) => {
-      if (!prev.includes(skillId)) {
-        return [...prev, skillId];
-      }
-      return prev;
-    });
-    
-    // Scroll to the skill section
-    setTimeout(() => {
-      const element = skillRefs.current[skillId];
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }, 100);
-  }, []);
 
   return (
     <section id="skills" className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
@@ -161,66 +43,9 @@ export function SkillsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Click on the chart points or labels to learn more about each skill.
+            Expand each skill to learn more about my experience and proficiency.
           </motion.p>
         </div>
-
-        {/* Radar Chart */}
-        <motion.div
-          className="relative mb-16"
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <div className="w-full max-w-lg mx-auto h-[420px] sm:h-[480px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart cx="50%" cy="50%" outerRadius="55%" data={radarData}>
-                <PolarGrid 
-                  stroke="rgba(255,255,255,0.1)" 
-                />
-                <PolarAngleAxis 
-                  dataKey="skill"
-                  tick={({ x, y, payload }) => (
-                    <CustomTick 
-                      x={x} 
-                      y={y} 
-                      payload={payload}
-                      skillData={radarData}
-                      onLabelClick={scrollToSkill}
-                    />
-                  )}
-                />
-                <PolarRadiusAxis 
-                  angle={90} 
-                  domain={[0, 100]} 
-                  tick={{ fill: '#6b7280', fontSize: 10 }}
-                  tickCount={5}
-                />
-                <Radar
-                  name="Skill Level"
-                  dataKey="level"
-                  stroke="#E91E8C"
-                  fill="url(#radarGradient)"
-                  fillOpacity={0.6}
-                  strokeWidth={2}
-                  dot={<CustomDot onClick={scrollToSkill} />}
-                />
-                <defs>
-                  <linearGradient id="radarGradient" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#E91E8C" />
-                    <stop offset="100%" stopColor="#00D4FF" />
-                  </linearGradient>
-                </defs>
-              </RadarChart>
-            </ResponsiveContainer>
-          </div>
-
-          {/* Click hint */}
-          <p className="text-center text-gray-500 text-sm mt-4">
-            💡 Click on labels or chart points to jump to skill details
-          </p>
-        </motion.div>
 
         {/* Collapsible Skills List */}
         <div className="space-y-3 max-w-4xl mx-auto">
