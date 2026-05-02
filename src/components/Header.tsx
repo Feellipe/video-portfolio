@@ -48,8 +48,8 @@ export function Header() {
                 </div>
               </div>
               <span className="text-xl sm:text-2xl font-bold">
-                <span className="text-white">Edit</span>
-                <span className="gradient-text">Pro</span>
+                <span className="text-white">Felipe</span>
+                <span className="gradient-text">EditPro</span>
               </span>
             </a>
 

@@ -92,7 +92,7 @@ export function Footer({ className = '' }: FooterProps) {
         {/* Bottom */}
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-sm">
-            © {currentYear} EditPro. All rights reserved.
+            © {currentYear} Felipe-EditPro. All rights reserved.
           </p>
           <p className="text-gray-500 text-sm flex items-center gap-1">
             Made with <Heart className="w-4 h-4 text-[#E91E8C] fill-[#E91E8C]" /> for video creators
