@@ -4,8 +4,8 @@ import { motion } from 'framer-motion';
 import { Play, Info } from 'lucide-react';
 
 export function HeroSection() {
-  // Using one of the YouTube video thumbnails as the hero background
-  const heroBackground = 'https://img.youtube.com/vi/eqqWMBU5y6c/maxresdefault.jpg';
+  // Imagem de fundo customizada para o hero
+  const heroBackground = '/imgs/BG01.jpg';
 
   return (
     <section className="relative min-h-[85vh] sm:min-h-[90vh] w-full overflow-hidden">
@@ -56,7 +56,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
           >
-            Professional video editing showcasing creative storytelling, dynamic cuts, and visual effects across all platforms.
+           With High early retantion techniques, Dynamic cuts, and visual effects across all platforms.
           </motion.p>
 
           {/* CTA Buttons - Netflix Style */}

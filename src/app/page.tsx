@@ -51,14 +51,6 @@ export default function Home() {
           />
         </div>
 
-        {/* YouTube Long Form Row */}
-        <div id="longform">
-          <VideoRow
-            title="Long Form Content"
-            videos={allVideos.youtubeLongForm}
-            onVideoClick={handleVideoClick}
-          />
-        </div>
       </section>
 
       {/* Skills Section */}
