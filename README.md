@@ -97,15 +97,6 @@ npm install -g vercel
 vercel
 ```
 
-### Environment Variables
-
-If using database or authentication, add these in Vercel:
-
-```env
-DATABASE_URL=your-database-url
-NEXTAUTH_URL=your-domain-url
-NEXTAUTH_SECRET=your-secret-key
-```
 
 ## Customization
 
@@ -142,4 +133,3 @@ This project is private and proprietary.
 
 ---
 
-Built with ❤️ by [Your Name]
